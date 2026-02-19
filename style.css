@@ -1,0 +1,403 @@
+:root {
+    --bg-color: #008000;
+    --txt-color: #ffffff;
+    --prm-color: red;
+    --p-max-width: 100%;
+}
+
+/* makes sizing simpler */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* remove default spacing */
+/* force styling of type through styling, rather than elements */
+* {
+    margin: 0;
+    padding: 0;
+    font: inherit;
+}
+
+/* dark mode user-agent-styles */
+/* improves punctuation in supported browsers */
+html {
+    color-scheme: dark light;
+    hanging-punctuation: first last;
+}
+
+/* scolls */
+
+
+/* width */
+.postWrap::-webkit-scrollbar {
+    width: 0.52vw;
+}
+
+/* Track */
+.postWrap::-webkit-scrollbar-track {
+    background: #f1f1f1;
+
+}
+
+/* Handle */
+.postWrap::-webkit-scrollbar-thumb {
+    background: #c03232;
+    border-radius: 1vw;
+}
+
+/* Handle on hover */
+.postWrap::-webkit-scrollbar-thumb:hover {
+    background: #961919;
+}
+
+/* custom scroll */
+.hedWrap::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    background-color: #F5F5F5;
+}
+
+.hedWrap::-webkit-scrollbar {
+    height: 0.5vw;
+    background-color: #F5F5F5;
+}
+
+.hedWrap::-webkit-scrollbar-thumb {
+    border-radius: 0.5vw;
+    -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, .3);
+    background-color: #D62929;
+}
+
+/* min body height */
+body {
+    min-height: 100svh;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* responsive images/videos */
+img,
+picture,
+svg,
+video {
+    display: block;
+    max-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Improved heading in supported browsers */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-wrap: balance;
+}
+
+/* improve readability with max-width on paragraphs and lists */
+/* prevent orphans in supported browsers */
+p,
+li {
+    max-width: var(--p-max-width, 65ch);
+    text-wrap: pretty;
+}
+
+/* my styles */
+.cursor {
+    width: 1.25rem;
+    height: 1.25rem;
+    background-color: #fff;
+    border-radius: 50%;
+    position: absolute;
+    mix-blend-mode: difference;
+    transition: all cubic-bezier(0.075, 0.82, 0.165, 1) 0.25s;
+}
+
+main.wrapper {
+    width: 100%;
+    height: 100svh;
+    background-color: #000;
+    text-align: center;
+    padding: 1.25vw;
+}
+
+h1 {
+    font-size: 3.25vw;
+    font-weight: 700;
+    margin: 1vw 0vw;
+    cursor: pointer;
+}
+
+.container {
+    max-width: 100%;
+    width: 30rem;
+    height: 48rem;
+    background-color: #fff;
+    border-radius: 1.2vw;
+    text-align: center;
+    margin: 3vw auto 0vw;
+    border: 5px solid #bbb116;
+    position: relative;
+    overflow: hidden;
+}
+
+.topHead .profiles {
+    width: 6rem;
+    height: 6rem;
+    background: #000;
+    margin: 0.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #ba2f2f;
+}
+
+header.topHead {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: fit-content;
+    overflow-y: auto;
+}
+
+.hedWrap {
+    overflow-x: auto;
+}
+
+.storyWrap {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    top: 0px;
+    display: none;
+    background-size: cover;
+    background-position: center;
+}
+
+span.close {
+    position: absolute;
+    right: 0;
+    cursor: pointer;
+}
+
+.close i {
+    font-size: 2vw;
+    padding: 1vw;
+    display: block;
+}
+
+.storyWrap .progressBar {
+    position: absolute;
+    top: 0px;
+    width: 100%;
+    height: 0.25rem;
+    overflow: hidden;
+    background-color: #373737;
+}
+
+.progressBar div.bar {
+    height: 100%;
+    background-color: #ffffff;
+    transition: all linear 300ms;
+}
+
+/* post */
+.postWrap {
+    position: relative;
+    background-color: #00000024;
+    padding-top: 1rem;
+    height: calc(100% - 12rem);
+    /* bottom: 0; */
+    /* top: 0; */
+    overflow-y: auto;
+}
+
+.postWrap .post {
+    max-width: 89%;
+    margin: 0vw auto;
+    padding: 1rem;
+    /* margin-top: 1rem; */
+    /* display: block; */
+    background-color: #fff;
+    border-radius: 1rem;
+    color: #000;
+    margin-bottom: 1rem;
+}
+
+.postWrap .post .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.postWrap .post .top .profile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.postWrap .post .top .profile .img {
+    width: 4rem;
+    height: 4rem;
+    overflow: hidden;
+    border-radius: 50%;
+    vertical-align: middle;
+    object-fit: contain;
+    object-position: center;
+    border: 2px solid #af3030;
+}
+
+
+.postWrap .post .top .profile .name h3 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    text-transform: capitalize;
+    margin-left: 1rem;
+}
+
+.postWrap .post .main {
+    overflow: hidden;
+    margin: 1.5vw 0vw 0vw;
+    position: relative;
+}
+
+.postWrap .post .main img {
+    border-radius: 0.75rem;
+}
+
+.postWrap .post .top .likes {
+    display: flex;
+    gap: 0.5vw;
+    font-size: 1.25rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.postWrap .post .top .likes i {
+    font-size: 1.75rem;
+    color: #ea4848;
+}
+
+.postWrap .post .main span.love {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    font-size: 7rem;
+    color: #fff;
+    opacity: 0.75;
+    display: none;
+    transition: all linear 0.32s;
+}
+
+.postWrap .post .main span.love i {
+    transition: all linear 0.32s;
+}
+
+.postWrap .post .main:hover span.love {
+    display: block;
+}
+
+.foot {
+    position: relative;
+    bottom: 0px;
+    width: 100%;
+    padding: 1rem;
+    background: #ffffffcf;
+}
+
+.foot button {
+    padding: 0.75rem 1.52rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    background-color: #4141c8;
+    border: navajowhite;
+    border-radius: 0.25rem;
+    line-height: 1;
+    cursor: pointer;
+    text-transform: capitalize;
+}
+
+.postWrap .post .main .title {
+    text-align: left;
+    padding: 0rem 0rem 1rem;
+    font-size: 1.32rem;
+}
+
+.foot button:hover {
+    background-color: #4e4ece;
+}
+
+/* Add post */
+
+.addPost {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    background-color: #fff;
+    display: none;
+}
+
+.addPost .close {
+    color: #000;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 0;
+    padding: 1rem;
+    position: absolute;
+    right: 0px;
+    cursor: pointer;
+    transition: all ease-in-out 0.25s;
+}
+
+.addPost .close:hover {
+    color: #961919;
+}
+
+.addPost h1 {
+    color: #000;
+    text-align: left;
+    font-size: 2rem;
+    margin: 2rem;
+    text-transform: capitalize;
+}
+
+.addPost .form {
+    display: flex;
+    flex-direction: column;
+    padding: 0rem 2rem;
+    gap: 1.5rem;
+}
+
+.addPost .form input.myInp {
+    padding: 1rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+    border-radius: 0.5rem;
+    border: 1px solid #535353;
+    background-color: #eaeaea;
+    line-height: 0;
+    color: #000;
+    text-transform: capitalize;
+}
+
+.addPost .form .submit {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    font-size: 1.325rem;
+    font-weight: 500;
+    background-color: #4e4ece;
+    border: none;
+    transition: all ease-in-out 0.25s;
+    cursor: pointer;
+}
+
+.addPost .form .submit:hover {
+    background-color: #4141c8;
+}
